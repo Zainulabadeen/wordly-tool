@@ -1,0 +1,13 @@
+{
+  "name": "modern-word-counter",
+  "version": "1.0.0",
+  "description": "Modern full-width Word Counter with Bootstrap frontend and Express backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

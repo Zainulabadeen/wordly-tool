@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Free online word counter with character count, sentence count, readability score, most used words, reading time and more.">
+
+  <meta name="keywords" content="word counter, online word counter, character counter, text analyzer, readability checker">
+
+  <title>Wordly — Free Online Word Counter & Text Analyzer</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <nav class="navbar py-3">
+    <div class="container-fluid px-4 px-lg-5">
+
+      <a class="navbar-brand fw-800" href="#">
+        <span class="brand-icon">📝</span>
+        Wordly
+      </a>
+
+      <div class="nav-right">
+
+        <span class="navbar-subtitle">
+          Word Counter
+        </span>
+
+        <button
+          id="themeBtn"
+          class="theme-btn"
+          type="button"
+          aria-label="Toggle dark mode"
+        >
+          🌙
+        </button>
+
+      </div>
+
+    </div>
+  </nav>
+
+
+  <main>
+
+    <section class="hero-section">
+
+      <div class="container-fluid px-3 px-lg-5">
+
+        <div class="hero-content text-center">
+
+          <div class="eyebrow">
+            ⚡ SIMPLE • FAST • FREE
+          </div>
+
+          <h1>
+            Powerful <span>Word Counter</span>
+          </h1>
+
+          <p class="hero-text">
+            Analyze your text instantly with detailed statistics, readability insights and more 🚀
+          </p>
+
+        </div>
+
+
+        <div class="tool-card">
+
+          <div class="toolbar">
+
+            <div class="toolbar-title">
+              📝 Type or paste your text
+            </div>
+
+            <div class="toolbar-hint">
+              Your text stays private on this page 🔒
+            </div>
+
+          </div>
+
+
+          <textarea
+            id="textInput"
+            class="form-control text-area"
+            placeholder="Type or paste your text here to analyze..."
+            maxlength="10000"
+          ></textarea>
+
+
+          <div class="text-controls">
+
+            <div class="character-limit">
+              <span id="characterCount">0</span> / 10000
+            </div>
+
+            <div class="action-buttons">
+
+              <button
+                id="copyBtn"
+                class="btn secondary-btn"
+                type="button"
+              >
+                📋 Copy Results
+              </button>
+
+              <button
+                id="downloadBtn"
+                class="btn secondary-btn"
+                type="button"
+              >
+                📥 Download
+              </button>
+
+              <button
+                id="clearBtn"
+                class="btn clear-btn"
+                type="button"
+              >
+                🗑️ Clear All
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <div class="stats-grid">
+
+            <div class="stat-card stat-purple">
+              <div class="stat-icon">🔤</div>
+              <div class="stat-number" id="words">0</div>
+              <div class="stat-label">Words</div>
+            </div>
+
+
+            <div class="stat-card stat-blue">
+              <div class="stat-icon">🔡</div>
+              <div class="stat-number" id="characters">0</div>
+              <div class="stat-label">Characters</div>
+            </div>
+
+
+            <div class="stat-card stat-pink">
+              <div class="stat-icon">💬</div>
+              <div class="stat-number" id="sentences">0</div>
+              <div class="stat-label">Sentences</div>
+            </div>
+
+
+            <div class="stat-card stat-orange">
+              <div class="stat-icon">¶</div>
+              <div class="stat-number" id="paragraphs">0</div>
+              <div class="stat-label">Paragraphs</div>
+            </div>
+
+
+            <div class="stat-card stat-green">
+              <div class="stat-icon">⏱️</div>
+              <div class="stat-number">
+                <span id="readingTime">0</span> min
+              </div>
+              <div class="stat-label">Reading Time</div>
+            </div>
+
+          </div>
+
+
+          <div class="advanced-section">
+
+            <div class="section-heading">
+              <span>📊</span>
+              <div>
+                <h2>Advanced Statistics</h2>
+                <p>More useful information about your text</p>
+              </div>
+            </div>
+
+
+            <div class="advanced-grid">
+
+              <div class="advanced-card">
+                <span>📏</span>
+                <div>
+                  <small>Average Word Length</small>
+                  <strong id="averageWordLength">0</strong>
+                </div>
+              </div>
+
+
+              <div class="advanced-card">
+                <span>📝</span>
+                <div>
+                  <small>Average Sentence Length</small>
+                  <strong id="averageSentenceLength">0 words</strong>
+                </div>
+              </div>
+
+
+              <div class="advanced-card">
+                <span>📐</span>
+                <div>
+                  <small>Longest Sentence</small>
+                  <strong id="longestSentence">0 words</strong>
+                </div>
+              </div>
+
+
+              <div class="advanced-card readability-card">
+                <span>📖</span>
+                <div>
+                  <small>Readability</small>
+                  <strong id="readabilityScore">—</strong>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="words-section">
+
+            <div class="section-heading">
+              <span>🔤</span>
+              <div>
+                <h2>Most Used Words</h2>
+                <p>Frequently appearing words in your text</p>
+              </div>
+            </div>
+
+            <div id="mostUsedWords" class="most-used-words">
+
+              <div class="empty-message">
+                Start typing to see your most used words ✨
+              </div>
+
+            </div>
+
+          </div>
+
+
+          <div class="bottom-info">
+
+            <span id="status">
+              Ready to analyze ✨
+            </span>
+
+            <span>
+              <span id="charactersNoSpaces">0</span>
+              characters without spaces
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="faq-section">
+
+      <div class="container">
+
+        <div class="faq-heading text-center">
+
+          <div class="eyebrow">
+            ❓ FAQ
+          </div>
+
+          <h2>
+            Frequently Asked Questions
+          </h2>
+
+          <p>
+            Everything you need to know about Wordly.
+          </p>
+
+        </div>
+
+
+        <div class="accordion" id="faqAccordion">
+
+          <div class="accordion-item">
+
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqOne"
+              >
+                What is a word counter?
+              </button>
+            </h3>
+
+            <div
+              id="faqOne"
+              class="accordion-collapse collapse show"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                A word counter is a tool that counts the number of words in a piece of text. Wordly also provides character, sentence, paragraph and reading-time statistics.
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="accordion-item">
+
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqTwo"
+              >
+                Is Wordly free to use?
+              </button>
+            </h3>
+
+            <div
+              id="faqTwo"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Yes. Wordly is designed as a free online word counter that can be used without creating an account.
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="accordion-item">
+
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqThree"
+              >
+                What can Wordly analyze?
+              </button>
+            </h3>
+
+            <div
+              id="faqThree"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Wordly analyzes words, characters, sentences, paragraphs, reading time, average word length, average sentence length, longest sentence and readability.
+              </div>
+            </div>
+
+          </div>
+
+
+          <div class="accordion-item">
+
+            <h3 class="accordion-header">
+              <button
+                class="accordion-button collapsed"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#faqFour"
+              >
+                Is there a text limit?
+              </button>
+            </h3>
+
+            <div
+              id="faqFour"
+              class="accordion-collapse collapse"
+              data-bs-parent="#faqAccordion"
+            >
+              <div class="accordion-body">
+                Yes. The current version supports up to 10,000 characters in one analysis.
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <div class="container text-center py-4">
+
+      <small>
+        Made with ❤️ for fast and simple text analysis.
+      </small>
+
+    </div>
+
+  </footer>
+
+
+  <div id="toast" class="toast-message">
+    <span id="toastIcon">✅</span>
+    <span id="toastText">Done!</span>
+  </div>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script src="app.js"></script>
+
+</body>
+</html>
